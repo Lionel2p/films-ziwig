@@ -70,6 +70,7 @@ h1 { margin: 0; font-weight: 300; font-size: clamp(30px, 6vw, 44px); line-height
 .filters button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 
 .serie { display: flex; flex-direction: column; gap: 4px; }
+.eyebrow { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
 .serie h2 { margin: 0; font-size: 22px; font-weight: 500; line-height: 1.3; text-wrap: balance; }
 .serie .about { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
 .rows { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
@@ -165,18 +166,20 @@ const FILMS = [
     ]
   },
   {
-    serie: "Behind Endo, SH'ENDO",
-    about: "Un partenariat SH'ENDO et Ziwig for Health, 3 min 28.",
+    groupe: "Behind Endo",
+    serie: "Douleur",
+    about: "Avec Rays Your Vibes, 5 min 29.",
     versions: [
-      { langue: "FR", titre: "BEHIND ENDO / EP : \"Quand c\u2019est elle qui trouve le mot\". Un partenariat SH'ENDO et ZIWIG FOR HEALTH.", url: "https://youtu.be/vjqAI1fsCt4", statut: NR, date: "19 novembre 2026" },
-      { langue: "ES", titre: "BEHIND ENDO / EP : \"Cuando es ella quien encuentra la palabra\". SH'ENDO x ZIWIG FOR HEALTH.", url: "https://youtu.be/L7JuP0nI6E8", statut: NR, date: "19 novembre 2026" }
+      { langue: "EN", titre: "BEHIND ENDO / EP : \u00ab Period pain is common. It is not normal. \u00bb. RAYS YOUR VIBES x ZIWIG FOR HEALTH.", url: "https://youtu.be/XS9ogVz5osk", statut: NR, date: "30 octobre 2026" }
     ]
   },
   {
-    serie: "Behind Endo, Rays Your Vibes",
-    about: "Rays Your Vibes et Ziwig for Health, 5 min 29.",
+    groupe: "Behind Endo",
+    serie: "En parler",
+    about: "Avec SH'ENDO, 3 min 28.",
     versions: [
-      { langue: "EN", titre: "BEHIND ENDO / EP : \u00ab Period pain is common. It is not normal. \u00bb. RAYS YOUR VIBES x ZIWIG FOR HEALTH.", url: "https://youtu.be/XS9ogVz5osk", statut: NR, date: "30 octobre 2026" }
+      { langue: "FR", titre: "BEHIND ENDO / EP : \"Quand c\u2019est elle qui trouve le mot\". Un partenariat SH'ENDO et ZIWIG FOR HEALTH.", url: "https://youtu.be/vjqAI1fsCt4", statut: NR, date: "19 novembre 2026" },
+      { langue: "ES", titre: "BEHIND ENDO / EP : \"Cuando es ella quien encuentra la palabra\". SH'ENDO x ZIWIG FOR HEALTH.", url: "https://youtu.be/L7JuP0nI6E8", statut: NR, date: "19 novembre 2026" }
     ]
   }
 ];
@@ -241,6 +244,7 @@ function rendre() {
     if (!vs.length) continue;
     vus += vs.length;
     const sec = el("section", "serie");
+    if (f.groupe) sec.appendChild(el("p", "eyebrow", f.groupe));
     sec.appendChild(el("h2", "", f.serie));
     if (f.about) sec.appendChild(el("p", "about", f.about));
     const ul = el("ul", "rows");
