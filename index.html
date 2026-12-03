@@ -146,7 +146,8 @@ const FILMS = [
     versions: [
       { langue: "FR", titre: "Ziwig Endotest® : réaliser votre prélèvement salivaire, étape par étape", url: "https://youtu.be/b3sQUAKwUhQ", statut: NR, date: "3 décembre 2026" },
       { langue: "EN", titre: "Ziwig Endotest®: how to collect your saliva sample, step by step", url: "https://youtu.be/DayA8UCLbow", statut: NR, date: "3 décembre 2026" },
-      { langue: "ES", titre: "Ziwig Endotest®: cómo recoger su muestra de saliva, paso a paso", url: "https://youtu.be/uVL6AB4j6ig", statut: NR, date: "3 décembre 2026" }
+      { langue: "ES", titre: "Ziwig Endotest®: cómo recoger su muestra de saliva, paso a paso", url: "https://youtu.be/uVL6AB4j6ig", statut: NR, date: "3 décembre 2026" },
+      { langue: "DE", titre: "Ziwig Endotest®: So entnehmen Sie Ihre Speichelprobe, Schritt für Schritt", url: "https://youtu.be/Kwn9xpkM1og", statut: NR, date: "3 décembre 2026" }
     ]
   },
   {
@@ -194,7 +195,7 @@ const FILMS = [
 ];
 
 const STATUTS = { public: "Public", non_repertorie: "Non répertorié", prive: "Privé" };
-const LANGUES = { FR: "Français", EN: "English", ES: "Español" };
+const LANGUES = { FR: "Français", EN: "English", ES: "Español", DE: "Deutsch" };
 let filtre = "";
 
 function el(tag, cls, text) {
@@ -273,7 +274,7 @@ function entete() {
   st.appendChild(a); st.appendChild(b);
 
   const fl = document.getElementById("filters");
-  const presentes = ["FR", "EN", "ES"].filter(l => toutes.some(v => v.langue === l));
+  const presentes = ["FR", "EN", "ES", "DE"].filter(l => toutes.some(v => v.langue === l));
   [["", "Toutes les langues"]].concat(presentes.map(l => [l, LANGUES[l] || l])).forEach(([code, nom]) => {
     const bt = el("button", "", nom);
     bt.type = "button"; bt.id = "filtre-" + (code || "toutes");
