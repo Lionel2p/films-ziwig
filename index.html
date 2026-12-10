@@ -137,9 +137,17 @@ footer dd { margin: 0; }
    DONNÉES : une entrée par film, une ligne par langue.
    statut : "public" | "non_repertorie" | "prive" ; url vide = lien à venir.
    ------------------------------------------------------------------ */
-const MAJ = "4 décembre 2026";
+const MAJ = "10 décembre 2026";
 const NR = "non_repertorie";
 const FILMS = [
+  {
+    serie: "Échange avec les investisseurs du 10 décembre",
+    about: "Yahya El Mir fait le point avec les investisseurs et répond à leurs questions, 40 min 27 en français, 40 min 08 en anglais.",
+    versions: [
+      { langue: "FR", titre: "Ziwig — Échange avec les investisseurs du 10 décembre 2026", url: "https://youtu.be/kdyx4GCSQcE", statut: NR, date: "10 décembre 2026" },
+      { langue: "EN", titre: "Ziwig — Exchange with investors, December 10, 2026", url: "https://youtu.be/ooymWEC181w", statut: NR, date: "10 décembre 2026" }
+    ]
+  },
   {
     serie: "Démo prélèvement salivaire (mise à jour importante)",
     about: "Tutoriel pour la patiente : réaliser son prélèvement salivaire, 2 min 14. Nouvelle version, qui remplace l'ancienne démo.",
